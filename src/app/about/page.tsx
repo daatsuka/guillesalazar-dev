@@ -5,16 +5,25 @@ import { AboutHero } from '@/components/sections/about-hero'
 import { AboutSkills } from '@/components/sections/about-skills'
 import { AboutTimeline } from '@/components/sections/about-timeline'
 import { AboutAIWorkflow } from '@/components/sections/about-ai-workflow'
+import { generateSEOMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'About | Guillermo Salazar',
-  description: 'Learn about Guillermo Salazar - Senior EVM Engineer and AI workflow architect with expertise in DeFi, smart contracts, and autonomous development systems.',
-  openGraph: {
-    title: 'About Guillermo Salazar',
-    description: 'Senior EVM Engineer and AI workflow architect specializing in DeFi protocols and autonomous development systems.',
-    type: 'website',
-  },
-}
+export const metadata: Metadata = generateSEOMetadata({
+  title: 'About Guillermo Salazar - Senior EVM Engineer & AI Architect',
+  description: 'Learn about Guillermo Salazar - Senior EVM Engineer and AI workflow architect with expertise in DeFi protocols, smart contract security, and autonomous development systems. Career journey from traditional software to blockchain and AI.',
+  keywords: [
+    'About Guillermo Salazar',
+    'EVM Engineer Background',
+    'Smart Contract Developer Experience', 
+    'DeFi Protocol Architect',
+    'AI Development Workflow',
+    'Blockchain Security Expert',
+    'Career Timeline',
+    'Technical Skills',
+    'Autonomous Development'
+  ],
+  url: 'https://guillesalazar.dev/about',
+  type: 'website'
+})
 
 // JSON-LD structured data
 const jsonLd = {

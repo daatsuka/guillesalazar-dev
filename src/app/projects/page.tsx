@@ -2,17 +2,26 @@ import { Metadata } from 'next'
 import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/layout/footer'
 import { ProjectsListing } from '@/components/sections/projects-listing'
+import { generateSEOMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Projects | Guillermo Salazar',
-  description: 'Explore projects by Guillermo Salazar including DeFi protocols, AI development tools, and smart contract automation systems.',
-  keywords: ['DeFi projects', 'smart contracts', 'AI development', 'blockchain projects', 'Solidity', 'Python'],
-  openGraph: {
-    title: 'Projects by Guillermo Salazar',
-    description: 'DeFi protocols, AI development tools, and smart contract automation systems built with cutting-edge technology.',
-    type: 'website',
-  },
-}
+export const metadata: Metadata = generateSEOMetadata({
+  title: 'Projects - DeFi Protocols & AI Development Tools by Guillermo Salazar',
+  description: 'Explore innovative projects by Guillermo Salazar: DeFi protocols, AI-powered trading bots, smart contract automation systems, and blockchain security tools. Production-ready applications with comprehensive testing.',
+  keywords: [
+    'DeFi Protocol Development',
+    'AI Trading Bots',
+    'Smart Contract Projects',
+    'Blockchain Automation',
+    'Prediction Market Bot',
+    'GitHub Actions Orchestrator',
+    'AI Development Workflow',
+    'Web3 Portfolio',
+    'Solidity Projects',
+    'Python Blockchain Tools'
+  ],
+  url: 'https://guillesalazar.dev/projects',
+  type: 'website'
+})
 
 export default function ProjectsPage() {
   return (

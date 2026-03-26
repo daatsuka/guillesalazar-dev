@@ -14,6 +14,7 @@ const geistMono = localFont({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://guillesalazar.dev'),
   title: 'Guillermo Salazar | Software Engineer',
   description:
     'Portfolio of Guillermo Salazar - Software Engineer specializing in web development and modern technologies.',
