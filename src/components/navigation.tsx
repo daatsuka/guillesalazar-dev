@@ -2,10 +2,14 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import { MagnifyingGlassIcon, Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
 import { Button } from '@/components/ui/button'
+import { useSearch } from '@/hooks/use-search'
+import { SearchModal } from '@/components/search/search-modal'
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
+  const { isSearchOpen, openSearch, closeSearch } = useSearch()
 
   return (
     <nav 
@@ -50,8 +54,15 @@ export function Navigation() {
             </div>
           </div>
 
-          {/* CTA Button */}
-          <div className="hidden md:block">
+          {/* Search & CTA */}
+          <div className="hidden md:flex items-center gap-3">
+            <button
+              onClick={openSearch}
+              className="p-2 text-text-muted hover:text-text-primary transition-colors border border-border rounded-lg hover:bg-border/50"
+              title="Search (Cmd+K)"
+            >
+              <MagnifyingGlassIcon className="h-4 w-4" />
+            </button>
             <Button variant="primary">Hire Me</Button>
           </div>
 
@@ -150,6 +161,16 @@ export function Navigation() {
           >
             Contact
           </a>
+          <button
+            onClick={() => {
+              setIsOpen(false)
+              openSearch()
+            }}
+            className="block w-full px-3 py-2 text-text-muted hover:text-text-primary transition-colors text-left"
+          >
+            <MagnifyingGlassIcon className="h-4 w-4 inline mr-2" />
+            Search
+          </button>
           <div className="px-3 pt-2">
             <Button variant="primary" className="w-full">
               Hire Me
@@ -157,6 +178,9 @@ export function Navigation() {
           </div>
         </div>
       </motion.div>
+      
+      {/* Search Modal */}
+      <SearchModal isOpen={isSearchOpen} onClose={closeSearch} />
     </nav>
   )
 }
