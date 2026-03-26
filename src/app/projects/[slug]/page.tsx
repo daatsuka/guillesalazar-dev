@@ -19,13 +19,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${project.name} | Guillermo Salazar Projects`,
-    description: project.description,
-    keywords: [...project.tech, 'blockchain', 'smart contracts', 'DeFi'],
+    title: `${project.name} - ${project.description}`,
+    description: `${project.fullDescription} Built by Guillermo Salazar using ${project.tech.join(', ')}.`,
+    keywords: [...project.tech, 'blockchain', 'smart contracts', 'DeFi', 'Guillermo Salazar', project.name.toLowerCase().replace(/\s+/g, ' ')],
     openGraph: {
-      title: project.name,
+      title: `${project.name} by Guillermo Salazar`,
       description: project.description,
       type: 'article',
+      url: `https://guillesalazar.dev/projects/${project.slug}`,
+      publishedTime: '2024-01-01', // Could be dynamic from project data
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${project.name} by Guillermo Salazar`,
+      description: project.description,
+    },
+    alternates: {
+      canonical: `https://guillesalazar.dev/projects/${project.slug}`,
     },
   }
 }
