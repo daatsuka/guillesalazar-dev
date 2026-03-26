@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { HoverCard } from '@/components/ui/hover-card'
 
 const projects = [
   {
@@ -52,7 +53,8 @@ export function FeaturedProjectsSection() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
               viewport={{ once: true }}
             >
-              <Card className="h-full">
+              <HoverCard>
+                <Card className="h-full">
                 <CardHeader>
                   <div className="flex justify-between items-start mb-2">
                     <h3 className="text-xl font-semibold">{project.title}</h3>
@@ -75,6 +77,7 @@ export function FeaturedProjectsSection() {
                   </Button>
                 </CardContent>
               </Card>
+              </HoverCard>
             </motion.div>
           ))}
         </div>
