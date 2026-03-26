@@ -5,6 +5,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'ghost'
   size?: 'sm' | 'md' | 'lg'
   children: React.ReactNode
+  asChild?: boolean
 }
 
 const buttonVariants = {
@@ -20,24 +21,27 @@ const buttonVariants = {
   },
 }
 
-export function Button({
-  className,
-  variant = 'primary',
-  size = 'md',
-  children,
-  ...props
+export function Button({ 
+  className, 
+  variant = 'primary', 
+  size = 'md', 
+  asChild = false,
+  children, 
+  ...props 
 }: ButtonProps) {
+  const Comp = asChild ? 'div' : 'button'
+  
   return (
-    <button
+    <Comp
       className={cn(
         'btn',
         buttonVariants.variant[variant],
         buttonVariants.size[size],
         className
       )}
-      {...props}
+      {...(asChild ? {} : props)}
     >
       {children}
-    </button>
+    </Comp>
   )
 }
