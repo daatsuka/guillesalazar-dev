@@ -17,8 +17,8 @@ export function AboutHero() {
           </h1>
           <div className="prose prose-lg mx-auto text-text-muted">
             <p className="text-xl leading-relaxed">
-              I'm a senior EVM engineer passionate about building the future of decentralized finance. 
-              With years of experience shipping production smart contracts, I've developed a unique approach 
+              I&apos;m a senior EVM engineer passionate about building the future of decentralized finance. 
+              With years of experience shipping production smart contracts, I&apos;ve developed a unique approach 
               that combines rigorous security practices with AI-powered development workflows.
             </p>
             <p className="text-xl leading-relaxed mt-6">

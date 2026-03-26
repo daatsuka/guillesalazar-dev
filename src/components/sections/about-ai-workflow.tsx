@@ -33,8 +33,8 @@ export function AboutAIWorkflow() {
             <CardHeader>
               <h3 className="text-2xl font-semibold mb-4">The AI Development Stack</h3>
               <p className="text-text-muted">
-                I've built a comprehensive AI-powered development environment that handles everything from 
-                initial code generation to deployment and monitoring. This isn't just about using Copilot—it's 
+                I&apos;ve built a comprehensive AI-powered development environment that handles everything from 
+                initial code generation to deployment and monitoring. This isn&apos;t just about using Copilot—it&apos;s 
                 a complete autonomous development ecosystem.
               </p>
             </CardHeader>
