@@ -1,0 +1,10 @@
+{
+  "contentPath": "outstatic/content",
+  "monorepoPath": "",
+  "repositoryName": "guillesalazar-dev",
+  "repositoryOwner": "Bot-Fleet",
+  "repositoryBranch": "develop",
+  "sessionSecret": "change_this_to_a_random_secret",
+  "repoSlug": "Bot-Fleet/guillesalazar-dev",
+  "repoProvider": "GitHub"
+}
