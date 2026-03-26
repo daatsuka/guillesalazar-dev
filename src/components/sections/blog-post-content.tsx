@@ -4,8 +4,6 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { MDXRemote, MDXRemoteSerializeResult } from 'next-mdx-remote'
-import { mdxComponents } from '@/components/mdx/mdx-components'
 
 interface BlogPost {
   slug: string
@@ -15,22 +13,46 @@ interface BlogPost {
   tags: string[]
   author: { name: string; picture?: string }
   readTime: string
+  content: string
   coverImage?: string
 }
 
 interface BlogPostContentProps {
   post: BlogPost
-  mdxSource: MDXRemoteSerializeResult
   relatedPosts?: BlogPost[]
 }
 
-export function BlogPostContent({ post, mdxSource, relatedPosts }: BlogPostContentProps) {
+export function BlogPostContent({ post, relatedPosts }: BlogPostContentProps) {
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long', 
       day: 'numeric'
     })
+  }
+
+  // Simple markdown to HTML conversion for basic formatting
+  const renderContent = (content: string) => {
+    return content
+      .split('\n\n')
+      .map((paragraph, index) => {
+        if (paragraph.startsWith('# ')) {
+          return <h1 key={index} className="text-3xl font-bold mt-8 mb-4">{paragraph.slice(2)}</h1>
+        } else if (paragraph.startsWith('## ')) {
+          return <h2 key={index} className="text-2xl font-semibold mt-6 mb-3">{paragraph.slice(3)}</h2>
+        } else if (paragraph.startsWith('### ')) {
+          return <h3 key={index} className="text-xl font-medium mt-4 mb-2">{paragraph.slice(4)}</h3>
+        } else if (paragraph.startsWith('```')) {
+          const code = paragraph.slice(3).replace(/```$/, '')
+          return (
+            <pre key={index} className="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto my-4">
+              <code>{code}</code>
+            </pre>
+          )
+        } else {
+          return <p key={index} className="text-text-muted leading-relaxed mb-4">{paragraph}</p>
+        }
+      })
   }
 
   return (
@@ -76,7 +98,9 @@ export function BlogPostContent({ post, mdxSource, relatedPosts }: BlogPostConte
           transition={{ delay: 0.2 }}
           className="prose prose-lg max-w-none mb-12"
         >
-          <MDXRemote {...mdxSource} components={mdxComponents} />
+          <div className="space-y-4">
+            {renderContent(post.content)}
+          </div>
         </motion.div>
 
         {relatedPosts && relatedPosts.length > 0 && (

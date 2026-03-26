@@ -1,6 +1,5 @@
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { serialize } from 'next-mdx-remote/serialize'
 import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/layout/footer'
 import { BlogPostContent } from '@/components/sections/blog-post-content'
@@ -46,9 +45,6 @@ export default async function BlogPostPage({ params }: Props) {
     notFound()
   }
 
-  // Serialize MDX content
-  const mdxSource = await serialize(post.content)
-
   // Get related posts (same tags)
   const allPosts = await getAllPosts()
   const relatedPosts = allPosts
@@ -64,7 +60,6 @@ export default async function BlogPostPage({ params }: Props) {
       <main id="main-content">
         <BlogPostContent 
           post={post} 
-          mdxSource={mdxSource}
           relatedPosts={relatedPosts}
         />
       </main>
