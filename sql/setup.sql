@@ -14,11 +14,23 @@ CREATE TABLE IF NOT EXISTS resume_requests (
 -- Enable Row Level Security
 ALTER TABLE resume_requests ENABLE ROW LEVEL SECURITY;
 
--- Policy: Only service role can read/write
+-- SECURE Policy: Only service role can read/write
 CREATE POLICY "Service role only" ON resume_requests
   FOR ALL TO service_role
   USING (true)
   WITH CHECK (true);
+
+-- Explicitly deny anon access
+CREATE POLICY "No anon access to resume_requests" ON resume_requests
+  FOR ALL TO anon
+  USING (false)
+  WITH CHECK (false);
+
+-- Indexes for performance
+CREATE INDEX IF NOT EXISTS idx_resume_requests_token ON resume_requests(token);
+CREATE INDEX IF NOT EXISTS idx_resume_requests_approved ON resume_requests(approved);
+CREATE INDEX IF NOT EXISTS idx_resume_requests_created_at ON resume_requests(created_at);
+
 -- Chat sessions table for conversation persistence
 CREATE TABLE IF NOT EXISTS chat_sessions (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -31,11 +43,17 @@ CREATE TABLE IF NOT EXISTS chat_sessions (
 -- Enable Row Level Security
 ALTER TABLE chat_sessions ENABLE ROW LEVEL SECURITY;
 
--- Policy: Public read access for session management
-CREATE POLICY "Public access" ON chat_sessions
-  FOR ALL TO public
+-- SECURE Policy: Service role only for write operations
+CREATE POLICY "Service role write" ON chat_sessions
+  FOR ALL TO service_role
   USING (true)
   WITH CHECK (true);
+
+-- Explicitly deny anon access - all chat operations are server-side only
+CREATE POLICY "No anon access" ON chat_sessions
+  FOR ALL TO anon
+  USING (false)
+  WITH CHECK (false);
 
 -- Index for performance
 CREATE INDEX IF NOT EXISTS idx_chat_sessions_session_id ON chat_sessions(session_id);
