@@ -5,11 +5,13 @@ import { supabaseAdmin } from '@/lib/supabase'
 import { notFound } from 'next/navigation'
 import { generateSEOMetadata } from '@/lib/seo'
 
-export const metadata = generateSEOMetadata({
-  title: 'Resume Access | Guillermo Salazar',
-  description: 'Secure resume access page',
+export const metadata = {
+  ...generateSEOMetadata({
+    title: 'Resume Access | Guillermo Salazar',
+    description: 'Secure resume access page'
+  }),
   robots: 'noindex, nofollow'
-})
+}
 
 async function getResumeRequest(token: string) {
   try {
