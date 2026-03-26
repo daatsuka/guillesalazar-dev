@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 
 export function Navigation() {
@@ -20,25 +21,25 @@ export function Navigation() {
             <div className="ml-10 flex items-baseline space-x-8">
               <a
                 href="#projects"
-                className="text-text-muted hover:text-text-primary transition-colors"
+                className="nav-link text-text-muted hover:text-text-primary transition-colors"
               >
                 Projects
               </a>
               <a
                 href="#blog"
-                className="text-text-muted hover:text-text-primary transition-colors"
+                className="nav-link text-text-muted hover:text-text-primary transition-colors"
               >
                 Blog
               </a>
               <a
                 href="#about"
-                className="text-text-muted hover:text-text-primary transition-colors"
+                className="nav-link text-text-muted hover:text-text-primary transition-colors"
               >
                 About
               </a>
               <a
                 href="#contact"
-                className="text-text-muted hover:text-text-primary transition-colors"
+                className="nav-link text-text-muted hover:text-text-primary transition-colors"
               >
                 Contact
               </a>
@@ -96,46 +97,60 @@ export function Navigation() {
         </div>
       </div>
 
-      {/* Mobile menu */}
-      {isOpen && (
-        <div className="md:hidden">
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-background border-t border-border">
-            <a
-              href="#projects"
-              className="block px-3 py-2 text-text-muted hover:text-text-primary transition-colors"
-              onClick={() => setIsOpen(false)}
-            >
-              Projects
-            </a>
-            <a
-              href="#blog"
-              className="block px-3 py-2 text-text-muted hover:text-text-primary transition-colors"
-              onClick={() => setIsOpen(false)}
-            >
-              Blog
-            </a>
-            <a
-              href="#about"
-              className="block px-3 py-2 text-text-muted hover:text-text-primary transition-colors"
-              onClick={() => setIsOpen(false)}
-            >
-              About
-            </a>
-            <a
-              href="#contact"
-              className="block px-3 py-2 text-text-muted hover:text-text-primary transition-colors"
-              onClick={() => setIsOpen(false)}
-            >
-              Contact
-            </a>
-            <div className="px-3 pt-2">
-              <Button variant="primary" className="w-full">
-                Hire Me
-              </Button>
-            </div>
+      {/* Mobile menu with animation */}
+      <motion.div
+        initial={false}
+        animate={isOpen ? 'open' : 'closed'}
+        variants={{
+          open: {
+            opacity: 1,
+            height: 'auto',
+            transition: { duration: 0.3, ease: 'easeInOut' }
+          },
+          closed: {
+            opacity: 0,
+            height: 0,
+            transition: { duration: 0.3, ease: 'easeInOut' }
+          }
+        }}
+        className="md:hidden overflow-hidden"
+      >
+        <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-background border-t border-border">
+          <a
+            href="#projects"
+            className="block px-3 py-2 text-text-muted hover:text-text-primary transition-colors"
+            onClick={() => setIsOpen(false)}
+          >
+            Projects
+          </a>
+          <a
+            href="#blog"
+            className="block px-3 py-2 text-text-muted hover:text-text-primary transition-colors"
+            onClick={() => setIsOpen(false)}
+          >
+            Blog
+          </a>
+          <a
+            href="#about"
+            className="block px-3 py-2 text-text-muted hover:text-text-primary transition-colors"
+            onClick={() => setIsOpen(false)}
+          >
+            About
+          </a>
+          <a
+            href="#contact"
+            className="block px-3 py-2 text-text-muted hover:text-text-primary transition-colors"
+            onClick={() => setIsOpen(false)}
+          >
+            Contact
+          </a>
+          <div className="px-3 pt-2">
+            <Button variant="primary" className="w-full">
+              Hire Me
+            </Button>
           </div>
         </div>
-      )}
+      </motion.div>
     </nav>
   )
 }
