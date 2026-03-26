@@ -3,7 +3,7 @@ import { streamText } from 'ai'
 import { openai } from '@ai-sdk/openai'
 import { anthropic } from '@ai-sdk/anthropic'
 import { getRelevantContext } from '@/lib/chatbot/rag'
-import { saveChatSession, getChatHistory } from '@/lib/chatbot/sessions'
+import { getChatHistory } from '@/lib/chatbot/sessions'
 import { headers } from 'next/headers'
 
 const rateLimitStore = new Map<string, { count: number; resetTime: number }>()
@@ -86,9 +86,9 @@ export async function POST(req: NextRequest) {
 
     // Choose model based on environment
     const model = process.env.OPENAI_API_KEY 
-      ? openai('gpt-4o')
+      ? openai('gpt-4o-mini')
       : process.env.ANTHROPIC_API_KEY
-      ? anthropic('claude-3-5-sonnet-20241022')
+      ? anthropic('claude-3-haiku-20240307')
       : null
 
     if (!model) {
@@ -100,23 +100,17 @@ export async function POST(req: NextRequest) {
       ? `\n\nRelevant context about Guillermo:\n${relevantContext.join('\n\n')}`
       : ''
 
-    const result = await streamText({
+    const result = streamText({
       model,
       system: getSystemPrompt() + contextPrompt,
       messages: [
         ...history.map(h => ({ role: h.role as 'user' | 'assistant', content: h.content })),
         { role: 'user', content: message }
       ],
-      // maxTokens: 500,
       temperature: 0.7,
     })
 
-    // Save to session (fire and forget)
-    if (sessionId) {
-      saveChatSession(sessionId, message, result.text || '').catch(console.error)
-    }
-
-    return result.toDataStreamResponse()
+    return result.toTextStreamResponse()
   } catch (error) {
     console.error('Chat API error:', error)
     return new Response('Internal server error', { status: 500 })
