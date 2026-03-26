@@ -24,13 +24,13 @@ export function Navigation() {
           <div className="hidden md:block">
             <div className="ml-10 flex items-baseline space-x-8">
               <a
-                href="#projects"
+                href="/projects"
                 className="nav-link text-text-muted hover:text-text-primary transition-colors"
               >
                 Projects
               </a>
               <a
-                href="#blog"
+                href="/blog"
                 className="nav-link text-text-muted hover:text-text-primary transition-colors"
               >
                 Blog
@@ -123,14 +123,14 @@ export function Navigation() {
       >
         <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-background border-t border-border">
           <a
-            href="#projects"
+            href="/projects"
             className="block px-3 py-2 text-text-muted hover:text-text-primary transition-colors"
             onClick={() => setIsOpen(false)}
           >
             Projects
           </a>
           <a
-            href="#blog"
+            href="/blog"
             className="block px-3 py-2 text-text-muted hover:text-text-primary transition-colors"
             onClick={() => setIsOpen(false)}
           >
