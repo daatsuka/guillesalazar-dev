@@ -29,19 +29,24 @@ export function Button({
   children, 
   ...props 
 }: ButtonProps) {
-  const Comp = asChild ? 'div' : 'button'
+  const buttonClass = cn(
+    'btn',
+    buttonVariants.variant[variant],
+    buttonVariants.size[size],
+    className
+  )
+
+  if (asChild) {
+    return (
+      <span className={buttonClass}>
+        {children}
+      </span>
+    )
+  }
   
   return (
-    <Comp
-      className={cn(
-        'btn',
-        buttonVariants.variant[variant],
-        buttonVariants.size[size],
-        className
-      )}
-      {...(asChild ? {} : props)}
-    >
+    <button className={buttonClass} {...props}>
       {children}
-    </Comp>
+    </button>
   )
 }
