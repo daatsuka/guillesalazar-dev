@@ -96,8 +96,8 @@ export function BlogPost({ post }: BlogPostProps) {
             
             <blockquote className="border-l-4 border-accent pl-6 py-4 bg-surface rounded-r-lg my-8">
               <p className="text-text-primary italic">
-                "The future of smart contract development lies in the seamless integration
-                of AI tools with formal verification methods."
+                &ldquo;The future of smart contract development lies in the seamless integration
+                of AI tools with formal verification methods.&rdquo;
               </p>
             </blockquote>
             
@@ -129,7 +129,7 @@ function transfer(address to, uint256 amount) external {
             </div>
             
             <p>
-              This is just the beginning of what's possible when we combine traditional
+              This is just the beginning of what&apos;s possible when we combine traditional
               software engineering practices with blockchain-specific requirements and
               AI-assisted development workflows.
             </p>
@@ -148,7 +148,7 @@ function transfer(address to, uint256 amount) external {
               Want to discuss this article?
             </h3>
             <p className="text-text-muted mb-6">
-              I'd love to hear your thoughts on smart contract development and AI workflows.
+              I&apos;d love to hear your thoughts on smart contract development and AI workflows.
             </p>
             <Button variant="primary" asChild>
               <Link href="/contact">
