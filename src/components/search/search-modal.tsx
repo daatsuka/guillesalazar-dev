@@ -157,7 +157,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
             {!loading && query && results.length === 0 && (
               <div className="p-4 text-center text-text-muted">
-                No results found for                 No results found for "{query}"quot;{query}                No results found for "{query}"quot;
+                No results found for &quot;{query}&quot;
               </div>
             )}
 
