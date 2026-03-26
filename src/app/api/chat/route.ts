@@ -4,9 +4,8 @@ import { openai } from '@ai-sdk/openai'
 import { anthropic } from '@ai-sdk/anthropic'
 import { getRelevantContext } from '@/lib/chatbot/rag'
 import { getChatHistory } from '@/lib/chatbot/sessions'
+import { checkRateLimit } from '@/lib/rate-limit'
 import { headers } from 'next/headers'
-
-const rateLimitStore = new Map<string, { count: number; resetTime: number }>()
 
 function getSystemPrompt(): string {
   return `You are Guillermo Salazar's professional AI assistant. Your role is to help visitors learn about his professional experience, skills, projects, and availability.
@@ -19,13 +18,6 @@ STRICT GUIDELINES:
 5. Use the provided context to answer questions accurately
 6. Do not speculate beyond the provided information
 
-SUGGESTED REDIRECTS:
-- "What projects has Guillermo worked on?"
-- "What are his technical specialties?"  
-- "Is he available for new projects?"
-- "What's his experience with smart contracts?"
-- "How can I contact him for business inquiries?"
-
 CONVERSATION STYLE:
 - Professional but approachable
 - Concise and informative
@@ -33,28 +25,6 @@ CONVERSATION STYLE:
 - Encourage direct contact for detailed project discussions
 
 Remember: You represent Guillermo professionally. Keep responses focused on his expertise and work.`
-}
-
-function checkRateLimit(ip: string): boolean {
-  const key = `${ip}-${new Date().toDateString()}`
-  const now = Date.now()
-  const record = rateLimitStore.get(key)
-
-  if (!record || now > record.resetTime) {
-    const resetTime = new Date()
-    resetTime.setDate(resetTime.getDate() + 1)
-    resetTime.setHours(0, 0, 0, 0)
-    
-    rateLimitStore.set(key, { count: 1, resetTime: resetTime.getTime() })
-    return true
-  }
-
-  if (record.count >= 20) {
-    return false
-  }
-
-  record.count++
-  return true
 }
 
 export async function POST(req: NextRequest) {
@@ -65,16 +35,21 @@ export async function POST(req: NextRequest) {
       return new Response('Message is required', { status: 400 })
     }
 
-    // Rate limiting
+    // Persistent rate limiting
     const headersList = headers()
     const ip = headersList.get('x-forwarded-for') || 
                headersList.get('x-real-ip') || 
                req.ip || 
                '127.0.0.1'
 
-    if (!checkRateLimit(ip)) {
+    const rateLimit = await checkRateLimit(ip, '/api/chat', 20, 24)
+    if (!rateLimit.allowed) {
       return new Response('Rate limit exceeded. Maximum 20 messages per day.', { 
-        status: 429 
+        status: 429,
+        headers: {
+          'X-RateLimit-Remaining': '0',
+          'X-RateLimit-Reset': rateLimit.resetTime.toISOString()
+        }
       })
     }
 
@@ -110,7 +85,12 @@ export async function POST(req: NextRequest) {
       temperature: 0.7,
     })
 
-    return result.toTextStreamResponse()
+    return result.toTextStreamResponse({
+      headers: {
+        'X-RateLimit-Remaining': rateLimit.remaining.toString(),
+        'X-RateLimit-Reset': rateLimit.resetTime.toISOString()
+      }
+    })
   } catch (error) {
     console.error('Chat API error:', error)
     return new Response('Internal server error', { status: 500 })

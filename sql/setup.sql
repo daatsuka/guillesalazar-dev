@@ -49,3 +49,28 @@ BEGIN
   WHERE created_at < NOW() - INTERVAL '7 days';
 END;
 $$ LANGUAGE plpgsql;
+
+-- Rate limiting table for serverless-compatible rate limiting
+CREATE TABLE IF NOT EXISTS rate_limits (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  ip_hash text NOT NULL,
+  endpoint text NOT NULL,
+  request_count integer NOT NULL DEFAULT 0,
+  reset_time timestamptz NOT NULL,
+  created_at timestamptz DEFAULT now(),
+  updated_at timestamptz DEFAULT now(),
+  UNIQUE(ip_hash, endpoint)
+);
+
+-- Enable Row Level Security
+ALTER TABLE rate_limits ENABLE ROW LEVEL SECURITY;
+
+-- Service role only access
+CREATE POLICY "Service role only" ON rate_limits
+  FOR ALL TO service_role
+  USING (true)
+  WITH CHECK (true);
+
+-- Index for performance
+CREATE INDEX IF NOT EXISTS idx_rate_limits_lookup ON rate_limits(ip_hash, endpoint, reset_time);
+CREATE INDEX IF NOT EXISTS idx_rate_limits_cleanup ON rate_limits(reset_time);
