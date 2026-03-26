@@ -1,7 +1,6 @@
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
-import readingTime from 'reading-time'
 
 export interface BlogPost {
   slug: string
@@ -20,6 +19,14 @@ export interface BlogPost {
 
 const postsDirectory = path.join(process.cwd(), 'outstatic/content/posts')
 
+// Simple reading time calculator
+function calculateReadTime(content: string): string {
+  const wordsPerMinute = 200
+  const words = content.trim().split(/\s+/).length
+  const minutes = Math.ceil(words / wordsPerMinute)
+  return `${minutes} min read`
+}
+
 export async function getAllPosts(): Promise<BlogPost[]> {
   // Fallback to mock data if posts directory doesn't exist
   if (!fs.existsSync(postsDirectory)) {
@@ -30,9 +37,9 @@ export async function getAllPosts(): Promise<BlogPost[]> {
     const fileNames = fs.readdirSync(postsDirectory)
     const allPostsData = await Promise.all(
       fileNames
-        .filter((name) => name.endsWith('.md') || name.endsWith('.mdx'))
+        .filter((name) => name.endsWith('.md'))
         .map(async (fileName) => {
-          const slug = fileName.replace(/\.(md|mdx)$/, '')
+          const slug = fileName.replace(/\.md$/, '')
           return await getPostBySlug(slug)
         })
     )
@@ -49,18 +56,10 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
   // First try to find real post
   if (fs.existsSync(postsDirectory)) {
     const fullPath = path.join(postsDirectory, `${slug}.md`)
-    const mdxPath = path.join(postsDirectory, `${slug}.mdx`)
     
-    let filePath: string | null = null
     if (fs.existsSync(fullPath)) {
-      filePath = fullPath
-    } else if (fs.existsSync(mdxPath)) {
-      filePath = mdxPath
-    }
-
-    if (filePath) {
       try {
-        const fileContents = fs.readFileSync(filePath, 'utf8')
+        const fileContents = fs.readFileSync(fullPath, 'utf8')
         const { data, content } = matter(fileContents)
 
         return {
@@ -71,7 +70,7 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
           tags: data.tags || [],
           author: data.author || { name: 'Guillermo Salazar' },
           content,
-          readTime: readingTime(content).text,
+          readTime: calculateReadTime(content),
           coverImage: data.coverImage,
         }
       } catch {
@@ -93,8 +92,8 @@ export async function getPostSlugs(): Promise<string[]> {
   try {
     const fileNames = fs.readdirSync(postsDirectory)
     return fileNames
-      .filter((name) => name.endsWith('.md') || name.endsWith('.mdx'))
-      .map((fileName) => fileName.replace(/\.(md|mdx)$/, ''))
+      .filter((name) => name.endsWith('.md'))
+      .map((fileName) => fileName.replace(/\.md$/, ''))
   } catch {
     return getMockPosts().map(p => p.slug)
   }
@@ -111,64 +110,7 @@ function getMockPosts(): BlogPost[] {
       tags: ['AI', 'Dev Workflow', 'Automation'],
       author: { name: 'Guillermo Salazar' },
       readTime: '8 min read',
-      content: `
-# How I Automated an Entire Dev Cycle with 2 AI Agents
-
-The problem with traditional development is the manual overhead. You write code, test it, deploy it, monitor it. Rinse and repeat. What if the entire cycle could run autonomously?
-
-## The System Architecture
-
-I built a system with two specialized AI agents:
-
-### 1. The Manager Agent
-- Analyzes GitHub issues and breaks them into actionable tasks
-- Prioritizes work based on dependencies and impact
-- Coordinates with the developer agent
-- Handles code reviews and PR management
-
-### 2. The Developer Agent  
-- Implements features from issue specifications
-- Writes tests and documentation
-- Handles deployment and monitoring setup
-- Fixes bugs and addresses review feedback
-
-## The Workflow
-
-\`\`\`typescript
-interface AIWorkflow {
-  input: GitHubIssue
-  output: DeployedFeature
-  steps: [
-    'analyze_requirements',
-    'design_solution', 
-    'implement_code',
-    'write_tests',
-    'create_pr',
-    'handle_review',
-    'deploy_feature'
-  ]
-}
-\`\`\`
-
-## Real Results
-
-This system built:
-- **This entire portfolio website** (10 issues → 10 PRs → production)
-- **Prediction market trading bot** (complex multi-exchange arbitrage)
-- **GitHub Actions orchestrator** (CI/CD pipeline automation)
-
-## What's Next
-
-The next evolution involves:
-- Self-improving code quality through feedback loops
-- Autonomous infrastructure scaling
-- Cross-repository dependency management
-- Proactive bug detection and fixing
-
-> The goal isn't to replace developers, but to eliminate the repetitive work that keeps us from solving interesting problems.
-
-This is just the beginning of truly autonomous development workflows.
-`
+      content: 'The problem with traditional development is the manual overhead. You write code, test it, deploy it, monitor it. Rinse and repeat. What if the entire cycle could run autonomously?'
     }
   ]
 }

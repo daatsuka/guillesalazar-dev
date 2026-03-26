@@ -23,7 +23,6 @@
     "outstatic": "^1.4.8",
     "react": "^18",
     "react-dom": "^18",
-    "reading-time": "^1.5.0",
     "resend": "^6.9.4",
     "tailwind-merge": "^3.5.0",
     "validator": "^13.15.26"
