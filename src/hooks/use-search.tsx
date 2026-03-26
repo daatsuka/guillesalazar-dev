@@ -22,6 +22,7 @@ export function useSearch() {
     const loadPagefind = async () => {
       if (typeof window !== 'undefined' && !window.pagefind) {
         try {
+          // @ts-ignore - Dynamic import for Pagefind
           const pagefind = await import(/* webpackIgnore: true */ '/pagefind/pagefind.js')
           window.pagefind = pagefind
           await window.pagefind.options({ basePath: '/pagefind/' })
