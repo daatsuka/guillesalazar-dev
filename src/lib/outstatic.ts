@@ -1,4 +1,4 @@
-import { getDocuments, getDocumentSlugs } from 'outstatic/server'
+import { getDocuments, getDocumentSlugs, getDocumentBySlug } from 'outstatic/server'
 
 export interface Post {
   title: string
@@ -7,10 +7,12 @@ export interface Post {
   slug: string
   author: {
     name: string
+    picture?: string
   }
   content: string
-  coverImage: string
+  coverImage?: string
   tags: string[]
+  status: string
 }
 
 export function getAllPosts(): Post[] {
@@ -22,12 +24,13 @@ export function getAllPosts(): Post[] {
     'author',
     'content',
     'coverImage',
-    'tags'
-  ]) as Post[]
+    'tags',
+    'status'
+  ]).filter(post => post.status === 'published') as Post[]
 }
 
-export function getPostBySlug(slug: string): Post {
-  return getDocuments('posts', [
+export function getPostBySlug(slug: string): Post | undefined {
+  const post = getDocumentBySlug('posts', slug, [
     'title',
     'publishedAt',
     'description', 
@@ -35,8 +38,14 @@ export function getPostBySlug(slug: string): Post {
     'author',
     'content',
     'coverImage',
-    'tags'
-  ]).find((post) => post.slug === slug) as Post
+    'tags',
+    'status'
+  ]) as Post
+  
+  if (post?.status === 'published') {
+    return post
+  }
+  return undefined
 }
 
 export function getAllPostSlugs() {
