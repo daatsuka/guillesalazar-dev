@@ -1,18 +1,24 @@
-import { Resend } from 'resend'
+let Resend: any
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+try {
+  const resendModule = require('resend')
+  Resend = resendModule.Resend
+} catch {
+  // Resend not available
+}
 
 export async function sendApprovalEmail(
   email: string, 
   token: string, 
   expiresAt: Date
 ): Promise<boolean> {
-  if (!process.env.RESEND_API_KEY) {
-    console.warn('RESEND_API_KEY not configured - using mock email')
+  if (!process.env.RESEND_API_KEY || !Resend) {
+    console.warn('RESEND_API_KEY not configured or Resend not available - using mock email')
     return true
   }
 
   try {
+    const resend = new Resend(process.env.RESEND_API_KEY)
     const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://guillesalazar.dev'
     const resumeUrl = `${baseUrl}/resume/${token}`
     const expiryTime = expiresAt.toLocaleString()
