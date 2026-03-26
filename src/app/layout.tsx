@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import './globals.css'
 import { PageTransition } from '@/components/ui/page-transition'
+import { SkipLink } from '@/components/ui/skip-link'
 
 const geistSans = localFont({
   src: './fonts/GeistVF.woff',
@@ -39,6 +40,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-background text-text-primary smooth-scroll`}
       >
+        <SkipLink />
         <PageTransition>{children}</PageTransition>
       </body>
     </html>

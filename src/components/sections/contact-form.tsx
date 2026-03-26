@@ -89,7 +89,7 @@ export function ContactForm() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label htmlFor="name" className="block text-sm font-medium mb-2">
+                    <label htmlFor="name" className="form-label">
                       Name *
                     </label>
                     <input
@@ -99,12 +99,13 @@ export function ContactForm() {
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      className="w-full px-3 py-2 bg-background border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+                      aria-required="true"
+                      className="form-input"
                       placeholder="Your name"
                     />
                   </div>
                   <div>
-                    <label htmlFor="email" className="block text-sm font-medium mb-2">
+                    <label htmlFor="email" className="form-label">
                       Email *
                     </label>
                     <input
@@ -114,14 +115,15 @@ export function ContactForm() {
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      className="w-full px-3 py-2 bg-background border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+                      aria-required="true"
+                      className="form-input"
                       placeholder="your@email.com"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="subject" className="block text-sm font-medium mb-2">
+                  <label htmlFor="subject" className="form-label">
                     Subject *
                   </label>
                   <input
@@ -131,13 +133,14 @@ export function ContactForm() {
                     value={formData.subject}
                     onChange={handleChange}
                     required
-                    className="w-full px-3 py-2 bg-background border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+                    aria-required="true"
+                    className="form-input"
                     placeholder="What's this about?"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="block text-sm font-medium mb-2">
+                  <label htmlFor="message" className="form-label">
                     Message *
                   </label>
                   <textarea
@@ -146,8 +149,9 @@ export function ContactForm() {
                     value={formData.message}
                     onChange={handleChange}
                     required
+                    aria-required="true"
                     rows={6}
-                    className="w-full px-3 py-2 bg-background border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent resize-vertical"
+                    className="form-input resize-vertical"
                     placeholder="Tell me about your project..."
                   />
                 </div>

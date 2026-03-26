@@ -27,13 +27,15 @@ export const metadata: Metadata = generateSEOMetadata({
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <>
       <Navigation />
-      <HeroSection />
-      <WhatIDoSection />
-      <FeaturedProjectsSection />
-      <LatestBlogSection />
+      <main id="main-content" className="min-h-screen">
+        <HeroSection />
+        <WhatIDoSection />
+        <FeaturedProjectsSection />
+        <LatestBlogSection />
+      </main>
       <Footer />
-    </main>
+    </>
   )
 }

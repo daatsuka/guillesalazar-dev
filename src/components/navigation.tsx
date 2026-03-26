@@ -8,7 +8,11 @@ export function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md">
+    <nav 
+      className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md"
+      role="navigation"
+      aria-label="Main navigation"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
@@ -56,7 +60,9 @@ export function Navigation() {
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="inline-flex items-center justify-center p-2 rounded-md text-text-muted hover:text-text-primary hover:bg-surface transition-colors"
-              aria-expanded="false"
+              aria-expanded={isOpen}
+              aria-controls="mobile-menu"
+              aria-label="Toggle mobile menu"
             >
               <span className="sr-only">Open main menu</span>
               {!isOpen ? (
