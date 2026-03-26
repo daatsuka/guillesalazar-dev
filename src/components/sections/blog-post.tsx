@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { BlogPost as BlogPostType } from '@/lib/blog-data'
+import { BlogPost as BlogPostType } from '@/lib/mdx'
 
 interface BlogPostProps {
   post: BlogPostType

@@ -6,14 +6,20 @@ import Link from 'next/link'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { HoverCard } from '@/components/ui/hover-card'
-import { blogPosts, availableTags } from '@/lib/blog-data'
+import { BlogPost } from '@/lib/mdx'
 
-export function BlogListing() {
+interface BlogListingProps {
+  posts: BlogPost[]
+}
+
+export function BlogListing({ posts }: BlogListingProps) {
   const [selectedTag, setSelectedTag] = useState<string | null>(null)
 
+  const availableTags = Array.from(new Set(posts.flatMap(p => p.tags)))
+
   const filteredPosts = selectedTag
-    ? blogPosts.filter(post => post.tags.includes(selectedTag))
-    : blogPosts
+    ? posts.filter(post => post.tags.includes(selectedTag))
+    : posts
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString('en-US', {
@@ -58,10 +64,10 @@ export function BlogListing() {
                   : 'bg-surface border border-border text-text-muted hover:bg-border hover:text-text-primary'
               }`}
             >
-              All Posts ({blogPosts.length})
+              All Posts ({posts.length})
             </button>
             {availableTags.map((tag) => {
-              const count = blogPosts.filter(post => post.tags.includes(tag)).length
+              const count = posts.filter(post => post.tags.includes(tag)).length
               return (
                 <button
                   key={tag}

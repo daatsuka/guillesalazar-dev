@@ -3,6 +3,7 @@ import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/layout/footer'
 import { BlogListing } from '@/components/sections/blog-listing'
 import { generateSEOMetadata } from '@/lib/seo'
+import { getAllPosts } from '@/lib/mdx'
 
 export const metadata: Metadata = generateSEOMetadata({
   title: 'Blog - Smart Contract Development & AI Workflows by Guillermo Salazar',
@@ -22,12 +23,14 @@ export const metadata: Metadata = generateSEOMetadata({
   type: 'website'
 })
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const posts = await getAllPosts()
+
   return (
     <div className="min-h-screen">
       <Navigation />
       <main id="main-content">
-        <BlogListing />
+        <BlogListing posts={posts} />
       </main>
       <Footer />
     </div>

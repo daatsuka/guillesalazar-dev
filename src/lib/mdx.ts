@@ -28,9 +28,8 @@ function calculateReadTime(content: string): string {
 }
 
 export async function getAllPosts(): Promise<BlogPost[]> {
-  // Fallback to mock data if posts directory doesn't exist
   if (!fs.existsSync(postsDirectory)) {
-    return getMockPosts()
+    return []
   }
 
   try {
@@ -48,7 +47,7 @@ export async function getAllPosts(): Promise<BlogPost[]> {
       .filter((post): post is BlogPost => post !== null)
       .sort((a, b) => (new Date(a.publishedAt) > new Date(b.publishedAt) ? -1 : 1))
   } catch {
-    return getMockPosts()
+    return []
   }
 }
 
@@ -74,19 +73,17 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
           coverImage: data.coverImage,
         }
       } catch {
-        // Fall through to mock data
+        // Fall through to return null
       }
     }
   }
 
-  // Fallback to mock data
-  const mockPosts = getMockPosts()
-  return mockPosts.find(post => post.slug === slug) || null
+  return null
 }
 
 export async function getPostSlugs(): Promise<string[]> {
   if (!fs.existsSync(postsDirectory)) {
-    return getMockPosts().map(p => p.slug)
+    return []
   }
 
   try {
@@ -95,22 +92,6 @@ export async function getPostSlugs(): Promise<string[]> {
       .filter((name) => name.endsWith('.md'))
       .map((fileName) => fileName.replace(/\.md$/, ''))
   } catch {
-    return getMockPosts().map(p => p.slug)
+    return []
   }
-}
-
-// Mock data for development/fallback
-function getMockPosts(): BlogPost[] {
-  return [
-    {
-      slug: 'ai-powered-development-workflow',
-      title: 'How I Automated an Entire Dev Cycle with 2 AI Agents',
-      description: 'Building a complete AI-driven development workflow that turns GitHub issues into deployed features without human intervention.',
-      publishedAt: '2026-03-25',
-      tags: ['AI', 'Dev Workflow', 'Automation'],
-      author: { name: 'Guillermo Salazar' },
-      readTime: '8 min read',
-      content: 'The problem with traditional development is the manual overhead. You write code, test it, deploy it, monitor it. Rinse and repeat. What if the entire cycle could run autonomously?'
-    }
-  ]
 }
