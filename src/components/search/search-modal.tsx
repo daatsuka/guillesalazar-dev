@@ -121,14 +121,14 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50"
+        className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50&quot;
         onClick={onClose}
       >
         <motion.div
           initial={{ opacity: 0, scale: 0.9, y: -20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.9, y: -20 }}
-          className="max-w-2xl mx-auto mt-32 bg-surface border border-border rounded-lg shadow-xl"
+          className="max-w-2xl mx-auto mt-32 bg-surface border border-border rounded-lg shadow-xl&quot;
           onClick={(e) => e.stopPropagation()}
         >
           {/* Search Input */}
@@ -136,11 +136,11 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
             <MagnifyingGlassIcon className="h-5 w-5 text-text-muted mr-3" />
             <input
               ref={inputRef}
-              type="text"
-              placeholder="Search blog posts..."
+              type="text&quot;
+              placeholder="Search blog posts...&quot;
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="flex-1 bg-transparent text-text-primary placeholder-text-muted focus:outline-none"
+              className="flex-1 bg-transparent text-text-primary placeholder-text-muted focus:outline-none&quot;
             />
             <kbd className="hidden sm:block px-2 py-1 text-xs text-text-muted bg-background border border-border rounded">
               ESC
@@ -157,7 +157,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
             {!loading && query && results.length === 0 && (
               <div className="p-4 text-center text-text-muted">
-                No results found for "{query}"
+                No results found for &quot;{query}&quot;
               </div>
             )}
 
@@ -184,7 +184,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                         {result.tags.slice(0, 3).map((tag) => (
                           <span
                             key={tag}
-                            className="inline-block px-2 py-1 text-xs bg-accent/20 text-accent rounded"
+                            className="inline-block px-2 py-1 text-xs bg-accent/20 text-accent rounded&quot;
                           >
                             {tag}
                           </span>
