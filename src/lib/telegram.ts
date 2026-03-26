@@ -1,3 +1,5 @@
+import { generateApprovalToken } from './approval-tokens'
+
 interface TelegramMessage {
   chat_id: string | number
   text: string
@@ -50,11 +52,12 @@ export function formatResumeRequestNotification(request: {
   reason?: string
   created_at: string
 }): string {
-  const adminSecret = process.env.ADMIN_SECRET || 'admin-secret'
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://guillesalazar.dev'
   const timestamp = new Date(request.created_at).toLocaleString()
   
-  const approveUrl = `${baseUrl}/api/resume/approve?id=${request.id}&secret=${adminSecret}`
+  // Generate secure approval token instead of exposing ADMIN_SECRET
+  const approvalToken = generateApprovalToken(request.id, 24) // 24 hour expiry
+  const approveUrl = `${baseUrl}/api/resume/approve?token=${approvalToken}`
   
   return `📄 <b>New Resume Request</b>
 
@@ -62,5 +65,7 @@ export function formatResumeRequestNotification(request: {
 <b>Reason:</b> ${request.reason || 'No reason provided'}
 <b>Time:</b> ${timestamp}
 
-<a href="${approveUrl}">🟢 Approve Request</a>`
+<a href="${approveUrl}">🟢 Approve Request</a>
+
+<i>Approval link expires in 24 hours</i>`
 }
