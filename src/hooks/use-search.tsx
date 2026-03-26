@@ -2,28 +2,29 @@
 
 import { useState, useEffect } from 'react'
 
+declare global {
+  interface Window {
+    pagefind?: any
+  }
+}
+
 export function useSearch() {
   const [isSearchOpen, setIsSearchOpen] = useState(false)
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      // Cmd+K (Mac) or Ctrl+K (Windows/Linux)
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault()
         setIsSearchOpen(true)
       }
     }
 
-    // Load Pagefind script dynamically
     const loadPagefind = async () => {
       if (typeof window !== 'undefined' && !window.pagefind) {
         try {
-          // @ts-ignore
-          window.pagefind = await import('/pagefind/pagefind.js')
-          // @ts-ignore
-          await window.pagefind.options({
-            basePath: '/pagefind/',
-          })
+          const pagefind = await import(/* webpackIgnore: true */ '/pagefind/pagefind.js')
+          window.pagefind = pagefind
+          await window.pagefind.options({ basePath: '/pagefind/' })
         } catch (error) {
           console.warn('Pagefind not available:', error)
         }
@@ -31,7 +32,11 @@ export function useSearch() {
     }
 
     document.addEventListener('keydown', handleKeyDown)
-    loadPagefind()
+    
+    // Only load Pagefind in production
+    if (process.env.NODE_ENV === 'production') {
+      loadPagefind()
+    }
 
     return () => {
       document.removeEventListener('keydown', handleKeyDown)
