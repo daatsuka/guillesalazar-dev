@@ -11,7 +11,7 @@ interface Message {
 }
 
 const SUGGESTED_QUESTIONS = [
-  "What is Guillermo's experience with smart contracts?",
+  "What is Guillermo&apos;s experience with smart contracts?",
   "What projects has he built?", 
   "Is he available for hire?",
   "What are his technical specialties?"
@@ -142,7 +142,7 @@ export function ChatWidget() {
               {/* Header */}
               <div className="p-4 border-b border-border flex items-center justify-between">
                 <div>
-                  <h3 className="font-semibold">Chat with Guillermo's AI</h3>
+                  <h3 className="font-semibold">Chat with Guillermo&apos;s AI</h3>
                   <p className="text-sm text-text-muted">Ask about his experience and projects</p>
                 </div>
                 <button 
@@ -157,7 +157,7 @@ export function ChatWidget() {
               <div className="flex-1 overflow-y-auto p-4 space-y-4">
                 {messages.length === 0 && (
                   <div className="space-y-2">
-                    <p className="text-text-muted text-sm">👋 Hi! I'm here to help you learn about Guillermo's work. Try asking:</p>
+                    <p className="text-text-muted text-sm">👋 Hi! I&apos;m here to help you learn about Guillermo&apos;s work. Try asking:</p>
                     {SUGGESTED_QUESTIONS.map((question, idx) => (
                       <button
                         key={idx}
@@ -210,7 +210,7 @@ export function ChatWidget() {
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     onKeyPress={(e) => e.key === 'Enter' && handleSend(input)}
-                    placeholder="Ask about Guillermo's work..."
+                    placeholder="Ask about Guillermo&apos;s work..."
                     className="flex-1 px-3 py-2 bg-background border border-border rounded-lg focus:ring-2 focus:ring-accent focus:border-accent text-sm"
                     disabled={isLoading}
                   />
